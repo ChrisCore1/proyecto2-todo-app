@@ -25,6 +25,21 @@ const toggleTaskComplete = (index) => {
   updateTasksList();
 };
 
+const editTask = (index) => {
+  const titleInput = document.getElementById('titleInput');
+  const descriptionInput = document.getElementById('descriptionInput');
+  titleInput.value = tasks[index].textTitle;
+  descriptionInput.value = tasks[index].textDescription;
+
+  tasks.splice(index, 1);
+  updateTasksList();
+};
+
+const deleteTask = (index) => {
+  tasks.splice(index, 1);
+  updateTasksList();
+};
+
 const updateTasksList = () => {
   const tasksList = document.getElementById('tasksList');
   tasksList.innerHTML = '';
@@ -43,8 +58,8 @@ const updateTasksList = () => {
                 </div>
                 <div class="icons">
                     <i class="bi bi-eye-fill" title="Ver detalles"></i>
-                    <i class="bi bi-pencil-fill" title="Editar tarea"></i>
-                    <i class="bi bi-trash3-fill" title="Eliminar tarea"></i>
+                    <i class="bi bi-pencil-fill" title="Editar tarea" onClick="editTask(${index})"></i>
+                    <i class="bi bi-trash3-fill" title="Eliminar tarea" onClick="deleteTask(${index})"></i>
                 </div>
             </div>
         `;
