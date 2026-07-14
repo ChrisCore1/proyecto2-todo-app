@@ -1,5 +1,18 @@
 let tasks = [];
 
+document.addEventListener('DOMContentLoaded', () => {
+  const savedTasks = JSON.parse(localStorage.getItem('tasks'));
+
+  if (savedTasks) {
+    savedTasks.forEach((task) => tasks.push(task));
+    updateTasksList();
+  }
+});
+
+const addTaskToLocalStorage = () => {
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+};
+
 const addTask = () => {
   const titleInput = document.getElementById('titleInput');
   const descriptionInput = document.getElementById('descriptionInput');
@@ -15,6 +28,7 @@ const addTask = () => {
     titleInput.value = '';
     descriptionInput.value = '';
     updateTasksList();
+    addTaskToLocalStorage();
   } else {
     alert('La tarea debe tener un titulo obligatoriamente!');
   }
@@ -23,6 +37,7 @@ const addTask = () => {
 const toggleTaskComplete = (index) => {
   tasks[index].completed = !tasks[index].completed;
   updateTasksList();
+  addTaskToLocalStorage();
 };
 
 const editTask = (index) => {
@@ -33,11 +48,13 @@ const editTask = (index) => {
 
   tasks.splice(index, 1);
   updateTasksList();
+  addTaskToLocalStorage();
 };
 
 const deleteTask = (index) => {
   tasks.splice(index, 1);
   updateTasksList();
+  addTaskToLocalStorage();
 };
 
 const viewTask = (index) => {
