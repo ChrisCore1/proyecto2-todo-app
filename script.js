@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (savedTasks) {
     savedTasks.forEach((task) => tasks.push(task));
-    updateTasksList();
+    renderTasksList();
   }
 });
 
@@ -27,7 +27,7 @@ const addTask = () => {
     });
     titleInput.value = '';
     descriptionInput.value = '';
-    updateTasksList();
+    renderTasksList();
     addTaskToLocalStorage();
   } else {
     alert('La tarea debe tener un titulo obligatoriamente!');
@@ -36,7 +36,7 @@ const addTask = () => {
 
 const toggleTaskComplete = (index) => {
   tasks[index].completed = !tasks[index].completed;
-  updateTasksList();
+  renderTasksList();
   addTaskToLocalStorage();
 };
 
@@ -47,14 +47,16 @@ const editTask = (index) => {
   descriptionInput.value = tasks[index].textDescription;
 
   tasks.splice(index, 1);
-  updateTasksList();
+  renderTasksList();
   addTaskToLocalStorage();
 };
 
 const deleteTask = (index) => {
-  tasks.splice(index, 1);
-  updateTasksList();
-  addTaskToLocalStorage();
+  if (confirm('Estas seguro de eliminar esta tarea?')) {
+    tasks.splice(index, 1);
+    renderTasksList();
+    addTaskToLocalStorage();
+  }
 };
 
 const viewTask = (index) => {
@@ -73,7 +75,7 @@ closeModalView.addEventListener('click', () => {
   modal.style.display = 'none';
 });
 
-const updateTasksList = () => {
+const renderTasksList = () => {
   const tasksList = document.getElementById('tasksList');
   tasksList.innerHTML = '';
 
